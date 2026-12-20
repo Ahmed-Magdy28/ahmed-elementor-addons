@@ -55,7 +55,7 @@ final class Testimonials extends Widget_Base {
 				$img   = ! empty( $item['avatar']['url'] ) ? esc_url( $item['avatar']['url'] ) : '';
 				?>
 				<div class="aea-card aea-testimonial">
-					<div class="aea-stars" aria-label="<?php echo esc_attr( $stars . ' out of 5 stars' ); ?>">
+					<div class="aea-stars" aria-label="<?php echo esc_attr( sprintf( __( '%d out of 5 stars', 'aea' ), $stars ) ); ?>">
 						<?php echo esc_html( str_repeat( '★', $stars ) . str_repeat( '☆', 5 - $stars ) ); ?>
 					</div>
 					<p class="aea-quote">"<?php echo esc_html( $item['quote'] ?? '' ); ?>"</p>

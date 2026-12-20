@@ -30,22 +30,23 @@ final class Team_Member extends Widget_Base {
 	}
 
 	protected function render(): void {
-		$s   = $this->get_settings_for_display();
-		$img = ! empty( $s['photo']['url'] ) ? esc_url( $s['photo']['url'] ) : '';
+		$s    = $this->get_settings_for_display();
+		$img  = ! empty( $s['photo']['url'] ) ? esc_url( $s['photo']['url'] ) : '';
+		$name = (string) ( $s['name'] ?? '' );
 		?>
 		<div class="aea-card aea-team">
 			<?php if ( $img ) : ?>
-				<img src="<?php echo $img; ?>" alt="<?php echo esc_attr( $s['name'] ); ?>" class="aea-team-img" loading="lazy">
+				<img src="<?php echo $img; ?>" alt="<?php echo esc_attr( $name ); ?>" class="aea-team-img" loading="lazy">
 			<?php endif; ?>
-			<h3><?php echo esc_html( $s['name'] ); ?></h3>
-			<span class="aea-team-role"><?php echo esc_html( $s['role'] ); ?></span>
-			<p><?php echo esc_html( $s['bio'] ); ?></p>
+			<h3><?php echo esc_html( $name ); ?></h3>
+			<span class="aea-team-role"><?php echo esc_html( (string) ( $s['role'] ?? '' ) ); ?></span>
+			<p><?php echo esc_html( (string) ( $s['bio'] ?? '' ) ); ?></p>
 			<div class="aea-team-links">
 				<?php if ( ! empty( $s['linkedin']['url'] ) ) : ?>
-					<a href="<?php echo esc_url( $s['linkedin']['url'] ); ?>" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+					<a href="<?php echo esc_url( $s['linkedin']['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'LinkedIn', 'aea' ); ?></a>
 				<?php endif; ?>
 				<?php if ( ! empty( $s['github']['url'] ) ) : ?>
-					<a href="<?php echo esc_url( $s['github']['url'] ); ?>" target="_blank" rel="noopener noreferrer">GitHub</a>
+					<a href="<?php echo esc_url( $s['github']['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html__( 'GitHub', 'aea' ); ?></a>
 				<?php endif; ?>
 			</div>
 		</div>

@@ -53,27 +53,37 @@ final class Pricing_Table extends Widget_Base {
 	}
 
 	protected function render(): void {
-		$s   = $this->get_settings_for_display();
-		$url = ! empty( $s['button_link']['url'] ) ? esc_url( $s['button_link']['url'] ) : '#';
+		$s      = $this->get_settings_for_display();
+		$url    = ! empty( $s['button_link']['url'] ) ? $s['button_link']['url'] : '#';
+		$target = ! empty( $s['button_link']['is_external'] ) ? ' target="_blank"' : '';
+		$rels   = [];
+		if ( ! empty( $s['button_link']['is_external'] ) ) {
+			$rels[] = 'noopener';
+			$rels[] = 'noreferrer';
+		}
+		if ( ! empty( $s['button_link']['nofollow'] ) ) {
+			$rels[] = 'nofollow';
+		}
+		$rel_attr = ! empty( $rels ) ? ' rel="' . esc_attr( implode( ' ', $rels ) ) . '"' : '';
 		?>
 		<div class="aea-card aea-pricing">
 			<?php if ( ! empty( $s['badge'] ) ) : ?>
-				<span class="aea-badge"><?php echo esc_html( $s['badge'] ); ?></span>
+				<span class="aea-badge"><?php echo esc_html( (string) $s['badge'] ); ?></span>
 			<?php endif; ?>
-			<h3 class="aea-pricing-title"><?php echo esc_html( $s['title'] ); ?></h3>
+			<h3 class="aea-pricing-title"><?php echo esc_html( (string) ( $s['title'] ?? '' ) ); ?></h3>
 			<div class="aea-pricing-amount">
-				<span class="aea-currency"><?php echo esc_html( $s['currency'] ); ?></span>
-				<span class="aea-price"><?php echo esc_html( $s['price'] ); ?></span>
-				<span class="aea-period"><?php echo esc_html( $s['period'] ); ?></span>
+				<span class="aea-currency"><?php echo esc_html( (string) ( $s['currency'] ?? '' ) ); ?></span>
+				<span class="aea-price"><?php echo esc_html( (string) ( $s['price'] ?? '' ) ); ?></span>
+				<span class="aea-period"><?php echo esc_html( (string) ( $s['period'] ?? '' ) ); ?></span>
 			</div>
 			<?php if ( ! empty( $s['features'] ) && is_array( $s['features'] ) ) : ?>
 				<ul class="aea-pricing-features">
 					<?php foreach ( $s['features'] as $item ) : ?>
-						<li><?php echo esc_html( $item['feature_text'] ?? '' ); ?></li>
+						<li><?php echo esc_html( (string) ( $item['feature_text'] ?? '' ) ); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
-			<a href="<?php echo $url; ?>" class="aea-btn"><?php echo esc_html( $s['button_text'] ); ?></a>
+			<a href="<?php echo esc_url( $url ); ?>" class="aea-btn"<?php echo $target . $rel_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( (string) ( $s['button_text'] ?? '' ) ); ?></a>
 		</div>
 		<?php
 	}

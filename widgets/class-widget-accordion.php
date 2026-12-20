@@ -49,7 +49,7 @@ final class Accordion extends Widget_Base {
 		?>
 		<div class="aea-accordion">
 			<?php foreach ( $s['items'] as $idx => $item ) :
-				$panel_id = 'aea-acc-' . esc_attr( $this->get_id() ) . '-' . absint( $idx );
+				$panel_id = 'aea-acc-' . $this->get_id() . '-' . absint( $idx );
 				?>
 				<div class="aea-acc-item">
 					<button type="button" class="aea-acc-trigger" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel_id ); ?>">

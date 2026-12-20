@@ -33,20 +33,30 @@ final class Flip_Box extends Widget_Base {
 	}
 
 	protected function render(): void {
-		$s   = $this->get_settings_for_display();
-		$url = ! empty( $s['btn_url']['url'] ) ? esc_url( $s['btn_url']['url'] ) : '#';
+		$s      = $this->get_settings_for_display();
+		$url    = ! empty( $s['btn_url']['url'] ) ? $s['btn_url']['url'] : '#';
+		$target = ! empty( $s['btn_url']['is_external'] ) ? ' target="_blank"' : '';
+		$rels   = [];
+		if ( ! empty( $s['btn_url']['is_external'] ) ) {
+			$rels[] = 'noopener';
+			$rels[] = 'noreferrer';
+		}
+		if ( ! empty( $s['btn_url']['nofollow'] ) ) {
+			$rels[] = 'nofollow';
+		}
+		$rel_attr = ! empty( $rels ) ? ' rel="' . esc_attr( implode( ' ', $rels ) ) . '"' : '';
 		?>
 		<div class="aea-flip-box" tabindex="0">
 			<div class="aea-flip-inner">
 				<div class="aea-flip-front aea-card">
-					<h3><?php echo esc_html( $s['front_title'] ); ?></h3>
-					<p><?php echo esc_html( $s['front_desc'] ); ?></p>
+					<h3><?php echo esc_html( (string) ( $s['front_title'] ?? '' ) ); ?></h3>
+					<p><?php echo esc_html( (string) ( $s['front_desc'] ?? '' ) ); ?></p>
 				</div>
 				<div class="aea-flip-back aea-card">
-					<h3><?php echo esc_html( $s['back_title'] ); ?></h3>
-					<p><?php echo esc_html( $s['back_desc'] ); ?></p>
+					<h3><?php echo esc_html( (string) ( $s['back_title'] ?? '' ) ); ?></h3>
+					<p><?php echo esc_html( (string) ( $s['back_desc'] ?? '' ) ); ?></p>
 					<?php if ( ! empty( $s['btn_text'] ) ) : ?>
-						<a href="<?php echo $url; ?>" class="aea-btn"><?php echo esc_html( $s['btn_text'] ); ?></a>
+						<a href="<?php echo esc_url( $url ); ?>" class="aea-btn"<?php echo $target . $rel_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( (string) $s['btn_text'] ); ?></a>
 					<?php endif; ?>
 				</div>
 			</div>

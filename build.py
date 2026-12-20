@@ -7,7 +7,7 @@ MAIN_FILE = "ahmed-elementor-addons.php"
 OUTPUT_ZIP = f"{PLUGIN_SLUG}.zip"
 
 EXCLUDE_DIRS = {".git", ".github", "__pycache__", "node_modules"}
-EXCLUDE_FILES = {"build.py", ".gitignore", "README.md", OUTPUT_ZIP}
+EXCLUDE_FILES = {"build.py", ".gitignore", "README.md", "ROADMAP.md", OUTPUT_ZIP}
 
 
 def get_version() -> str:

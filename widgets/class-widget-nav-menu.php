@@ -158,13 +158,13 @@ final class Nav_Menu extends Widget_Base {
 			return;
 		}
 
-		$toggle_id = 'aea-nav-' . esc_attr( $this->get_id() );
+		$toggle_id = 'aea-nav-' . $this->get_id();
 		?>
 		<nav class="aea-nav-wrapper" aria-label="<?php esc_attr_e( 'Main Navigation', 'aea' ); ?>">
-			<button type="button" class="aea-nav-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $toggle_id ); ?>">
-				<span class="aea-nav-toggle-bar"></span>
-				<span class="aea-nav-toggle-bar"></span>
-				<span class="aea-nav-toggle-bar"></span>
+			<button type="button" class="aea-nav-toggle" aria-expanded="false" aria-controls="<?php echo esc_attr( $toggle_id ); ?>" aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'aea' ); ?>">
+				<span class="aea-nav-toggle-bar" aria-hidden="true"></span>
+				<span class="aea-nav-toggle-bar" aria-hidden="true"></span>
+				<span class="aea-nav-toggle-bar" aria-hidden="true"></span>
 			</button>
 			<?php
 			wp_nav_menu(
