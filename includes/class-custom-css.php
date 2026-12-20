@@ -44,7 +44,7 @@ final class Custom_CSS {
 	private function sanitize_css( string $css ): string {
 		$css = preg_replace( '#</?\s*style[^>]*>#i', '', $css ) ?? '';
 		$css = preg_replace( '/expression\s*\(/i', '', $css ) ?? '';
-		$css = preg_replace( '/(javascript|vbscript)\s*:/i', '', $css ) ?? '';
+		$css = preg_replace( '/(javascript|vbscript|behavior)\s*:/i', '', $css ) ?? '';
 		return trim( $css );
 	}
 

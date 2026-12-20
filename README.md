@@ -1,6 +1,6 @@
 # Ahmed Elementor Addons
 
-A lightweight, modular, and security-hardened WordPress plugin providing **82 custom Elementor widgets** (**55 Core** + **27 Conditional WooCommerce**), **Custom CSS (`selector`)**, **Sticky & Display Conditions**, a **GitHub Releases Auto-Updater**, and a **local QA suite (`test.py`)** — all organized inside **Elementor's exact native panel category tabs**.
+All-in-one lightweight Elementor & WooCommerce toolkit featuring **82 native-tab widgets** (**55 Core** + **27 Conditional WooCommerce**), **Custom CSS (`selector`)**, **Custom HTML Attributes**, **Motion Effects (Scrolling, Mouse & Sticky)**, **Sticky & Display Conditions**, a **GitHub Releases Auto-Updater**, and a **local QA suite (`test.py`)**—built with strict security and on-demand performance.
 
 ## Native Elementor Panel Tabs (82 Widgets)
 

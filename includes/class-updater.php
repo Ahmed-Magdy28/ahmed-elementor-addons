@@ -37,29 +37,31 @@ final class Updater {
 		if ( is_array( $cached ) ) { return $cached; }
 		if ( 'error' === $cached ) { return null; }
 
-		$response = wp_remote_get(
+		$response = wp_safe_remote_get(
 			self::API_URL,
-			[ 'timeout' => 10, 'headers' => [ 'Accept' => 'application/vnd.github+json', 'User-Agent' => 'AEA-WP/' . AEA_VERSION ] ]
+			[ 'timeout' => 10, 'sslverify' => true, 'headers' => [ 'Accept' => 'application/vnd.github+json', 'User-Agent' => 'AEA-WP/' . AEA_VERSION ] ]
 		);
-
 		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
 			set_transient( self::CACHE_KEY, 'error', HOUR_IN_SECONDS );
 			return null;
 		}
 		$data = json_decode( (string) wp_remote_retrieve_body( $response ), true );
-		if ( ! is_array( $data ) || empty( $data['tag_name'] ) ) {
+		$tag  = is_array( $data ) ? trim( (string) ( $data['tag_name'] ?? '' ) ) : '';
+		if ( ! preg_match( '/^v?\d+\.\d+(?:\.\d+)?$/', $tag ) ) {
 			set_transient( self::CACHE_KEY, 'error', HOUR_IN_SECONDS );
 			return null;
 		}
 		$download_url = '';
+		$allowed_base = 'https://github.com/Ahmed-Magdy28/' . self::PLUGIN_SLUG . '/';
 		foreach ( (array) ( $data['assets'] ?? [] ) as $asset ) {
 			if ( is_array( $asset ) && ( $asset['name'] ?? '' ) === self::PLUGIN_SLUG . '.zip' ) {
-				$download_url = esc_url_raw( (string) ( $asset['browser_download_url'] ?? '' ) );
+				$candidate = esc_url_raw( (string) ( $asset['browser_download_url'] ?? '' ) );
+				if ( 0 === strpos( $candidate, $allowed_base ) ) { $download_url = $candidate; }
 				break;
 			}
 		}
 		$release = [
-			'version'      => ltrim( sanitize_text_field( (string) $data['tag_name'] ), 'vV' ),
+			'version'      => ltrim( $tag, 'vV' ),
 			'download_url' => $download_url,
 			'body'         => wp_kses_post( (string) ( $data['body'] ?? '' ) ),
 			'published_at' => sanitize_text_field( (string) ( $data['published_at'] ?? '' ) ),

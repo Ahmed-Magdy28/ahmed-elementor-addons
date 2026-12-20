@@ -51,6 +51,7 @@ final class Plugin {
 		require_once AEA_PLUGIN_DIR . 'includes/class-widget-registry.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-ajax-handlers.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-custom-css.php';
+		require_once AEA_PLUGIN_DIR . 'includes/class-attributes.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-sticky-display.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-motion-controls.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-motion-effects.php';
@@ -62,6 +63,7 @@ final class Plugin {
 		$registry = new Widget_Registry();
 		( new Ajax_Handlers() )->register();
 		( new Custom_CSS() )->register();
+		( new Attributes() )->register();
 		( new Sticky_Display() )->register();
 		( new Motion_Effects() )->register();
 
