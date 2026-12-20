@@ -43,11 +43,15 @@ final class Plugin {
 
 	public function register_widgets( \Elementor\Widgets_Manager $widgets_manager ): void {
 		$widgets = [
-			'class-widget-nav-menu.php' => '\AEA\Widgets\Nav_Menu',
-			// Phase 1 upcoming:
-			// 'class-widget-pricing-table.php' => '\AEA\Widgets\Pricing_Table',
-			// 'class-widget-testimonials.php'  => '\AEA\Widgets\Testimonials',
-			// 'class-widget-post-grid.php'     => '\AEA\Widgets\Post_Grid',
+			'class-widget-nav-menu.php'      => '\AEA\Widgets\Nav_Menu',
+			'class-widget-pricing-table.php' => '\AEA\Widgets\Pricing_Table',
+			'class-widget-testimonials.php'  => '\AEA\Widgets\Testimonials',
+			'class-widget-post-grid.php'     => '\AEA\Widgets\Post_Grid',
+			'class-widget-flip-box.php'      => '\AEA\Widgets\Flip_Box',
+			'class-widget-cta-banner.php'    => '\AEA\Widgets\CTA_Banner',
+			'class-widget-team-member.php'   => '\AEA\Widgets\Team_Member',
+			'class-widget-price-list.php'    => '\AEA\Widgets\Price_List',
+			'class-widget-accordion.php'     => '\AEA\Widgets\Accordion',
 		];
 
 		foreach ( $widgets as $file => $class_name ) {
@@ -68,10 +72,22 @@ final class Plugin {
 			[],
 			AEA_VERSION
 		);
-
 		wp_register_script(
 			'aea-nav-menu',
 			AEA_PLUGIN_URL . 'assets/js/nav-menu.js',
+			[],
+			AEA_VERSION,
+			true
+		);
+		wp_register_style(
+			'aea-widgets',
+			AEA_PLUGIN_URL . 'assets/css/aea-widgets.css',
+			[],
+			AEA_VERSION
+		);
+		wp_register_script(
+			'aea-widgets',
+			AEA_PLUGIN_URL . 'assets/js/aea-widgets.js',
 			[],
 			AEA_VERSION,
 			true
