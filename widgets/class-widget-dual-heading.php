@@ -18,7 +18,7 @@ final class Dual_Heading extends Widget_Base {
 	public function get_name(): string { return 'aea_dual_heading'; }
 	public function get_title(): string { return esc_html__( 'AEA Dual Color Heading', 'aea' ); }
 	public function get_icon(): string { return 'eicon-heading'; }
-	public function get_categories(): array { return [ 'aea-general' ]; }
+	public function get_categories(): array { return [ 'basic' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 
 	/**

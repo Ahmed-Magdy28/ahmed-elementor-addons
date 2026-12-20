@@ -18,7 +18,7 @@ final class WC_Mini_Cart extends Widget_Base {
 	public function get_name(): string { return 'aea_wc_mini_cart'; }
 	public function get_title(): string { return esc_html__( 'AEA Woo Mini Cart', 'aea' ); }
 	public function get_icon(): string { return 'eicon-cart-medium'; }
-	public function get_categories(): array { return [ 'aea-woocommerce' ]; }
+	public function get_categories(): array { return [ 'woocommerce-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-extra' ]; }
 
 	/**

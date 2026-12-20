@@ -18,7 +18,7 @@ final class Product_Images extends Widget_Base {
 	public function get_name(): string { return 'aea_woo_product_images'; }
 	public function get_title(): string { return esc_html__( 'AEA Woo Product Images', 'aea' ); }
 	public function get_icon(): string { return 'eicon-product-images'; }
-	public function get_categories(): array { return [ 'aea-woocommerce' ]; }
+	public function get_categories(): array { return [ 'woocommerce-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-woocommerce' ]; }
 
 	/**

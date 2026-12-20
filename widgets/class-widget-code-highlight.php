@@ -18,7 +18,7 @@ final class Code_Highlight extends Widget_Base {
 	public function get_name(): string { return 'aea_code_highlight'; }
 	public function get_title(): string { return esc_html__( 'AEA Code Highlight', 'aea' ); }
 	public function get_icon(): string { return 'eicon-code-highlight'; }
-	public function get_categories(): array { return [ 'aea-general' ]; }
+	public function get_categories(): array { return [ 'general' ]; }
 	public function get_style_depends(): array { return [ 'aea-pro' ]; }
 	public function get_script_depends(): array { return [ 'aea-pro' ]; }
 

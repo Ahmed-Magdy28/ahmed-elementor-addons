@@ -18,7 +18,7 @@ final class Reading_Mode extends Widget_Base {
 	public function get_name(): string { return 'aea_reading_mode'; }
 	public function get_title(): string { return esc_html__( 'AEA Reading Mode Switch', 'aea' ); }
 	public function get_icon(): string { return 'eicon-adjust'; }
-	public function get_categories(): array { return [ 'aea-theme' ]; }
+	public function get_categories(): array { return [ 'general' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 	public function get_script_depends(): array { return [ 'aea-suite' ]; }
 

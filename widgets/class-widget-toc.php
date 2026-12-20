@@ -18,7 +18,7 @@ final class TOC extends Widget_Base {
 	public function get_name(): string { return 'aea_toc'; }
 	public function get_title(): string { return esc_html__( 'AEA Table of Contents', 'aea' ); }
 	public function get_icon(): string { return 'eicon-table-of-contents'; }
-	public function get_categories(): array { return [ 'aea-theme' ]; }
+	public function get_categories(): array { return [ 'theme-elements-single' ]; }
 	public function get_style_depends(): array { return [ 'aea-pro' ]; }
 	public function get_script_depends(): array { return [ 'aea-pro' ]; }
 

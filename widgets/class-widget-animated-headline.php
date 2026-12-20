@@ -15,7 +15,7 @@ final class Animated_Headline extends Widget_Base {
 	public function get_name(): string { return 'aea_animated_headline'; }
 	public function get_title(): string { return esc_html__( 'AEA Animated Headline', 'aea' ); }
 	public function get_icon(): string { return 'eicon-animated-headline'; }
-	public function get_categories(): array { return [ 'aea-media' ]; }
+	public function get_categories(): array { return [ 'pro-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-interactive' ]; }
 
 	protected function register_controls(): void {

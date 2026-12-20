@@ -15,7 +15,7 @@ final class Before_After extends Widget_Base {
 	public function get_name(): string { return 'aea_before_after'; }
 	public function get_title(): string { return esc_html__( 'AEA Before / After', 'aea' ); }
 	public function get_icon(): string { return 'eicon-image-before-after'; }
-	public function get_categories(): array { return [ 'aea-media' ]; }
+	public function get_categories(): array { return [ 'pro-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-interactive' ]; }
 	public function get_script_depends(): array { return [ 'aea-interactive' ]; }
 

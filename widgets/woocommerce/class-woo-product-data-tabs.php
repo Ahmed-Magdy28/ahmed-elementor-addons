@@ -18,7 +18,7 @@ final class Product_Data_Tabs extends Widget_Base {
 	public function get_name(): string { return 'aea_woo_data_tabs'; }
 	public function get_title(): string { return esc_html__( 'AEA Woo Product Data Tabs', 'aea' ); }
 	public function get_icon(): string { return 'eicon-product-tabs'; }
-	public function get_categories(): array { return [ 'aea-woocommerce' ]; }
+	public function get_categories(): array { return [ 'woocommerce-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-woocommerce' ]; }
 
 	/**

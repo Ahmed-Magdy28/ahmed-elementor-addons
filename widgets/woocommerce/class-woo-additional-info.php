@@ -18,7 +18,7 @@ final class Additional_Info extends Widget_Base {
 	public function get_name(): string { return 'aea_woo_additional_info'; }
 	public function get_title(): string { return esc_html__( 'AEA Woo Additional Info', 'aea' ); }
 	public function get_icon(): string { return 'eicon-product-info'; }
-	public function get_categories(): array { return [ 'aea-woocommerce' ]; }
+	public function get_categories(): array { return [ 'woocommerce-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-woocommerce' ]; }
 
 	/**

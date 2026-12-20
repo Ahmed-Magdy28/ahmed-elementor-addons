@@ -61,31 +61,8 @@ final class Plugin {
 		( new Custom_CSS() )->register();
 		( new Sticky_Display() )->register();
 
-		add_action( 'elementor/elements/categories_registered', [ $this, 'register_categories' ] );
 		add_action( 'elementor/widgets/register', [ $registry, 'register_all' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'register_assets' ] );
-	}
-
-	/**
-	 * Register organized Elementor widget panel categories (Woo added conditionally).
-	 *
-	 * @param \Elementor\Elements_Manager $elements_manager Elementor elements manager.
-	 */
-	public function register_categories( \Elementor\Elements_Manager $elements_manager ): void {
-		$categories = [
-			'aea-general'   => [ esc_html__( 'AEA General', 'aea' ), 'eicon-apps' ],
-			'aea-theme'     => [ esc_html__( 'AEA Theme & Layout', 'aea' ), 'eicon-site-identity' ],
-			'aea-marketing' => [ esc_html__( 'AEA Marketing & Conversion', 'aea' ), 'eicon-price-table' ],
-			'aea-media'     => [ esc_html__( 'AEA Media & Interactive', 'aea' ), 'eicon-slides' ],
-		];
-
-		if ( class_exists( 'WooCommerce' ) ) {
-			$categories['aea-woocommerce'] = [ esc_html__( 'AEA WooCommerce', 'aea' ), 'eicon-woocommerce' ];
-		}
-
-		foreach ( $categories as $slug => [ $title, $icon ] ) {
-			$elements_manager->add_category( $slug, [ 'title' => $title, 'icon' => $icon ] );
-		}
 	}
 
 	/**

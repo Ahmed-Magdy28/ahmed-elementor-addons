@@ -18,7 +18,7 @@ final class Sitemap extends Widget_Base {
 	public function get_name(): string { return 'aea_sitemap'; }
 	public function get_title(): string { return esc_html__( 'AEA Sitemap', 'aea' ); }
 	public function get_icon(): string { return 'eicon-sitemap'; }
-	public function get_categories(): array { return [ 'aea-theme' ]; }
+	public function get_categories(): array { return [ 'theme-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 
 	/**

@@ -18,7 +18,7 @@ final class Media_Carousel extends Widget_Base {
 	public function get_name(): string { return 'aea_media_carousel'; }
 	public function get_title(): string { return esc_html__( 'AEA Media Carousel', 'aea' ); }
 	public function get_icon(): string { return 'eicon-media-carousel'; }
-	public function get_categories(): array { return [ 'aea-media' ]; }
+	public function get_categories(): array { return [ 'pro-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 	public function get_script_depends(): array { return [ 'aea-suite' ]; }
 

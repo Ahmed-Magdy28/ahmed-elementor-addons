@@ -16,7 +16,7 @@ final class Price_List extends Widget_Base {
 	public function get_name(): string { return 'aea_price_list'; }
 	public function get_title(): string { return esc_html__( 'AEA Price List (Menu)', 'aea' ); }
 	public function get_icon(): string { return 'eicon-price-list'; }
-	public function get_categories(): array { return [ 'aea-marketing' ]; }
+	public function get_categories(): array { return [ 'pro-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-widgets' ]; }
 
 	protected function register_controls(): void {

@@ -18,7 +18,7 @@ final class Back_To_Top extends Widget_Base {
 	public function get_name(): string { return 'aea_back_to_top'; }
 	public function get_title(): string { return esc_html__( 'AEA Back to Top', 'aea' ); }
 	public function get_icon(): string { return 'eicon-arrow-up'; }
-	public function get_categories(): array { return [ 'aea-theme' ]; }
+	public function get_categories(): array { return [ 'theme-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-extra' ]; }
 	public function get_script_depends(): array { return [ 'aea-extra' ]; }
 

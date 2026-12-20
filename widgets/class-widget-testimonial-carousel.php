@@ -19,7 +19,7 @@ final class Testimonial_Carousel extends Widget_Base {
 	public function get_name(): string { return 'aea_testimonial_carousel'; }
 	public function get_title(): string { return esc_html__( 'AEA Testimonial Carousel', 'aea' ); }
 	public function get_icon(): string { return 'eicon-testimonial-carousel'; }
-	public function get_categories(): array { return [ 'aea-marketing' ]; }
+	public function get_categories(): array { return [ 'general' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 	public function get_script_depends(): array { return [ 'aea-suite' ]; }
 

@@ -18,7 +18,7 @@ final class Author_Box extends Widget_Base {
 	public function get_name(): string { return 'aea_author_box'; }
 	public function get_title(): string { return esc_html__( 'AEA Author Box', 'aea' ); }
 	public function get_icon(): string { return 'eicon-person'; }
-	public function get_categories(): array { return [ 'aea-theme' ]; }
+	public function get_categories(): array { return [ 'theme-elements-single' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 
 	/**

@@ -18,7 +18,7 @@ final class Logo_Marquee extends Widget_Base {
 	public function get_name(): string { return 'aea_logo_marquee'; }
 	public function get_title(): string { return esc_html__( 'AEA Logo Marquee', 'aea' ); }
 	public function get_icon(): string { return 'eicon-carousel'; }
-	public function get_categories(): array { return [ 'aea-marketing' ]; }
+	public function get_categories(): array { return [ 'general' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 
 	/**

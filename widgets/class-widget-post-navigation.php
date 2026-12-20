@@ -18,7 +18,7 @@ final class Post_Navigation extends Widget_Base {
 	public function get_name(): string { return 'aea_post_navigation'; }
 	public function get_title(): string { return esc_html__( 'AEA Post Navigation', 'aea' ); }
 	public function get_icon(): string { return 'eicon-post-navigation'; }
-	public function get_categories(): array { return [ 'aea-theme' ]; }
+	public function get_categories(): array { return [ 'theme-elements-single' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 
 	/**

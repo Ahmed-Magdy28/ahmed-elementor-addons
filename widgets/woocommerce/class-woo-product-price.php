@@ -19,7 +19,7 @@ final class Product_Price extends Widget_Base {
 	public function get_name(): string { return 'aea_woo_product_price'; }
 	public function get_title(): string { return esc_html__( 'AEA Woo Product Price', 'aea' ); }
 	public function get_icon(): string { return 'eicon-product-price'; }
-	public function get_categories(): array { return [ 'aea-woocommerce' ]; }
+	public function get_categories(): array { return [ 'woocommerce-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-woocommerce' ]; }
 
 	/**

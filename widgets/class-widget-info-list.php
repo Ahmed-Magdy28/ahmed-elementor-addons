@@ -20,7 +20,7 @@ final class Info_List extends Widget_Base {
 	public function get_name(): string { return 'aea_info_list'; }
 	public function get_title(): string { return esc_html__( 'AEA Info List', 'aea' ); }
 	public function get_icon(): string { return 'eicon-bullet-list'; }
-	public function get_categories(): array { return [ 'aea-general' ]; }
+	public function get_categories(): array { return [ 'basic' ]; }
 	public function get_style_depends(): array { return [ 'aea-suite' ]; }
 
 	/**

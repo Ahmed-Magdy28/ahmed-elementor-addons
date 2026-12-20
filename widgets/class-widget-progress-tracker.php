@@ -18,7 +18,7 @@ final class Progress_Tracker extends Widget_Base {
 	public function get_name(): string { return 'aea_progress_tracker'; }
 	public function get_title(): string { return esc_html__( 'AEA Progress Tracker', 'aea' ); }
 	public function get_icon(): string { return 'eicon-progress-tracker'; }
-	public function get_categories(): array { return [ 'aea-theme' ]; }
+	public function get_categories(): array { return [ 'theme-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-pro' ]; }
 	public function get_script_depends(): array { return [ 'aea-pro' ]; }
 

@@ -1,11 +1,23 @@
 # Ahmed Elementor Addons
 
-A lightweight, modular, and security-hardened WordPress plugin providing **82 custom Elementor widgets** (**55 Core** + **27 Conditional WooCommerce**), **Custom CSS (`selector`)**, **Sticky & Display Conditions**, a **GitHub Releases Auto-Updater**, and a **local QA suite (`test.py`)**.
+A lightweight, modular, and security-hardened WordPress plugin providing **82 custom Elementor widgets** (**55 Core** + **27 Conditional WooCommerce**), **Custom CSS (`selector`)**, **Sticky & Display Conditions**, a **GitHub Releases Auto-Updater**, and a **local QA suite (`test.py`)** — all organized inside **Elementor's exact native panel category tabs**.
+
+## Native Elementor Panel Tabs (82 Widgets)
+
+Every widget is prefixed with **`AEA`** so it is immediately distinguishable from Elementor's built-in/locked widgets:
+
+| Native Elementor Tab | Slug | Count | Widgets |
+| :--- | :--- | :---: | :--- |
+| **Basic** | `basic` | 6 | Dual Color Heading, Icon Box, Alert, Divider, Copy Box, Info List |
+| **General** | `general` | 17 | Accordion, Tabs, Counter, Progress Bar, Blockquote, Code Highlight, Image Gallery/Lightbox, Testimonial Carousel, Testimonials, Reviews, Timeline, Logo Marquee, Content Toggle, WhatsApp FAB, Reading Mode Switch, Social Icons, Team Member |
+| **Pro** | `pro-elements` | 21 | Pricing Table, Price List, Flip Box, CTA Banner, Countdown, Animated Headline, Share Buttons, Contact Form, Login Form, Hotspot, Lottie, Video Playlist, Media Carousel, Hero Slides, Before/After Comparison, PayPal Button, Stripe Button, Off-Canvas, Template Embed, Facebook Embed, Popup/Modal |
+| **Site** | `theme-elements` | 7 | Nav Menu, AJAX Live Search, Breadcrumbs, Post Grid, Sitemap, Progress Tracker, Back to Top |
+| **Single** | `theme-elements-single` | 4 | Post Meta & Reading Time, Author Box, Post Navigation, Table of Contents |
+| **WooCommerce** *(conditional)* | `woocommerce-elements` | 27 | Menu Cart, Product Grid, Product Categories, Sale/Featured, Price & Rating Card, Custom Add to Cart, Archive Products, Archive Description, Woo Breadcrumbs, Woo Pages, Product Title, Product Images, Product Price, Single Add to Cart, Product Rating, Product Stock, Product Meta, Short Description, Product Data Tabs, Additional Info, Related Products, Upsells, Checkout, Cart, My Account, Purchase Summary, Woo Notices |
 
 ## Key Features
 
 - **GitHub Auto-Updater:** Checks `releases/latest` every 12 hours via transient cache (`aea_github_update_cache`) for one-click updates in **WordPress Admin → Plugins**.
-- **Organized Elementor Panel Tabs:** `AEA General`, `AEA Theme & Layout`, `AEA Marketing & Conversion`, `AEA Media & Interactive`, and `AEA WooCommerce` (loaded only when WooCommerce is active).
 - **Custom CSS for Elementor Free:** **Advanced → Custom CSS (AEA)** on Widgets, Sections, Columns, Containers & Page Settings — supports `selector`.
 - **Sticky & Display Conditions:** **Advanced → Sticky & Display (AEA)** for CSS `position: sticky` and login-status / UTC date-range visibility rules.
 - **Modular & Fast:** Every PHP file is PHPDoc-documented and strictly **under 150 lines**. Assets load strictly on-demand via `wp_register_*` with zero heavy external JS libraries.
@@ -13,29 +25,11 @@ A lightweight, modular, and security-hardened WordPress plugin providing **82 cu
 
 ## Running Local Tests (`python test.py`)
 
-Before pushing changes, run the pre-push QA suite:
-
 ```bash
 python test.py
 ```
 
-It validates:
-- PHP syntax (`php -l` if PHP CLI is available)
-- `< 150` lines limit across every `.php` file
-- `ABSPATH` guards and absence of risky functions (`eval`, `exec`, `shell_exec`, `unserialize`, `extract`)
-- Widget file and CSS/JS asset registration integrity
-- `Version:` header matching `AEA_VERSION`
-- Clean `build.py` ZIP packaging under `ahmed-elementor-addons/` with dev files excluded
-
-GitHub Actions automatically runs `python test.py` before publishing any Release.
-
-## Widget Categories (82 Total)
-
-- **AEA General (13):** Accordion · Tabs · Icon Box · Counter · Progress Bar · Divider · Alert · Blockquote · Code Highlight · Dual Color Heading · Timeline · Info List · Copy Box
-- **AEA Theme & Layout (14):** Nav Menu · Breadcrumbs · AJAX Live Search · Post Grid · Template Embed · Off-Canvas · Table of Contents · Progress Tracker · Back to Top · Post Meta & Reading Time · Author Box · Post Navigation · Sitemap · Reading Mode Switch
-- **AEA Marketing & Conversion (19):** Pricing Table · Price List · CTA Banner · Flip Box · Countdown · Testimonials · Team Member · Share Buttons · Social Icons · Contact Form · Login Form · PayPal Button · Stripe Button · Popup / Modal · Reviews · Testimonial Carousel · Content Toggle · Logo Marquee · WhatsApp Floating Button
-- **AEA Media & Interactive (9):** Hero Slides · Image Gallery / Lightbox · Before / After · Video Playlist · Hotspot · Lottie · Animated Headline · Facebook Embed (lazy SDK) · Media Carousel
-- **AEA WooCommerce (27 — Conditional):** Menu Cart · Product Grid · Product Categories · Sale/Featured Products · Price & Rating Card · Custom Add to Cart · Archive Products · Archive Description · Woo Breadcrumbs · Woo Pages · Product Title · Product Images · Product Price · Single Add to Cart · Product Rating · Product Stock · Product Meta · Short Description · Product Data Tabs · Additional Info · Related Products · Upsells · Checkout · Cart · My Account · Purchase Summary · Woo Notices
+Validates `php -l`, `< 150` lines limit, `ABSPATH` guards, risky PHP calls, native category slugs, asset handles, version consistency, and `build.py` ZIP structure/exclusions. GitHub Actions automatically runs `python test.py` before publishing any Release.
 
 ## Installation
 

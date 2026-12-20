@@ -18,7 +18,7 @@ final class Nav_Menu extends Widget_Base {
 	public function get_name(): string { return 'aea_nav_menu'; }
 	public function get_title(): string { return esc_html__( 'AEA Nav Menu', 'aea' ); }
 	public function get_icon(): string { return 'eicon-nav-menu'; }
-	public function get_categories(): array { return [ 'aea-theme' ]; }
+	public function get_categories(): array { return [ 'theme-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-nav-menu' ]; }
 	public function get_script_depends(): array { return [ 'aea-nav-menu' ]; }
 

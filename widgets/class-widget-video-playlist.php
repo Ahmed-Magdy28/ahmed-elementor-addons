@@ -19,7 +19,7 @@ final class Video_Playlist extends Widget_Base {
 	public function get_name(): string { return 'aea_video_playlist'; }
 	public function get_title(): string { return esc_html__( 'AEA Video Playlist', 'aea' ); }
 	public function get_icon(): string { return 'eicon-video-playlist'; }
-	public function get_categories(): array { return [ 'aea-media' ]; }
+	public function get_categories(): array { return [ 'pro-elements' ]; }
 	public function get_style_depends(): array { return [ 'aea-pro' ]; }
 	public function get_script_depends(): array { return [ 'aea-pro' ]; }
 

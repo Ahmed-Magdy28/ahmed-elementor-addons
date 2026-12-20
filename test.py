@@ -14,6 +14,14 @@ PLUGIN_FILE = os.path.join("includes", "class-plugin.php")
 ZIP_FILE = f"{PLUGIN_SLUG}.zip"
 
 MAX_LINES = 150
+APPROVED_CATEGORIES = {
+    "basic",
+    "general",
+    "pro-elements",
+    "theme-elements",
+    "theme-elements-single",
+    "woocommerce-elements",
+}
 EXCLUDE_DEV = {".git", ".github", "build.py", "test.py", "README.md", "ROADMAP.md", ".gitignore", "release_notes.md"}
 RISKY_PATTERNS = [
     (r"\beval\s*\(", "eval()"),
@@ -103,8 +111,27 @@ def check_registrations() -> bool:
         if not os.path.isfile(asset):
             print(f"[FAIL] Registered asset missing: {asset}")
             ok = False
+
+    valid_handles = set(re.findall(r"'(aea-[a-z0-9\-]+)'\s*=>", plugin_src))
+    valid_handles.add("aea-woocommerce")
+    for root, _, files in os.walk("widgets"):
+        for f in files:
+            if not f.endswith(".php"):
+                continue
+            path = os.path.join(root, f)
+            with open(path, "r", encoding="utf-8") as fh:
+                src = fh.read()
+            m_cat = re.search(r"get_categories\(\):\s*array\s*\{\s*return\s*\[\s*'([^']+)'\s*\];", src)
+            if not m_cat or m_cat.group(1) not in APPROVED_CATEGORIES:
+                print(f"[FAIL] Invalid category in {path}: {m_cat.group(1) if m_cat else 'missing'}")
+                ok = False
+            for dep in re.findall(r"get_(?:style|script)_depends\(\):\s*array\s*\{\s*return\s*\[\s*'([^']+)'\s*\];", src):
+                if dep not in valid_handles:
+                    print(f"[FAIL] Invalid asset handle '{dep}' in {path}")
+                    ok = False
+
     if ok:
-        print("[PASS] Widget and asset registration integrity passed.")
+        print("[PASS] Widget, category, and asset registration integrity passed.")
     return ok
 
 
