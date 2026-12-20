@@ -4,6 +4,7 @@ declare( strict_types=1 );
 namespace AEA\Includes;
 
 use Elementor\Controls_Manager;
+use Elementor\Controls_Stack;
 use Elementor\Element_Base;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -29,11 +30,11 @@ final class Sticky_Display {
 	/**
 	 * Add Sticky & Display Conditions controls inside Advanced tab.
 	 *
-	 * @param Element_Base $element    Elementor element instance.
-	 * @param string       $section_id ID of the section that just ended.
+	 * @param Controls_Stack $element    Elementor controls stack instance.
+	 * @param string         $section_id ID of the section that just ended.
 	 */
-	public function add_controls( Element_Base $element, string $section_id ): void {
-		if ( ! in_array( $section_id, [ 'aea_section_custom_css', '_section_responsive' ], true ) ) {
+	public function add_controls( Controls_Stack $element, string $section_id ): void {
+		if ( ! $element instanceof Element_Base || ! in_array( $section_id, [ 'aea_section_custom_css', '_section_responsive' ], true ) ) {
 			return;
 		}
 		if ( $element->get_controls( 'aea_sticky_enable' ) ) {

@@ -4,6 +4,7 @@ declare( strict_types=1 );
 namespace AEA\Includes;
 
 use Elementor\Controls_Manager;
+use Elementor\Controls_Stack;
 use Elementor\Core\Files\CSS\Post;
 use Elementor\Element_Base;
 
@@ -50,11 +51,11 @@ final class Custom_CSS {
 	/**
 	 * Append the Custom CSS (AEA) section inside the Advanced tab for all elements.
 	 *
-	 * @param Element_Base $element    Elementor element instance.
-	 * @param string       $section_id ID of the section that just ended.
+	 * @param Controls_Stack $element    Elementor controls stack instance.
+	 * @param string         $section_id ID of the section that just ended.
 	 */
-	public function add_element_controls( Element_Base $element, string $section_id ): void {
-		if ( ! in_array( $section_id, [ 'section_custom_css_pro', '_section_responsive' ], true ) ) {
+	public function add_element_controls( Controls_Stack $element, string $section_id ): void {
+		if ( ! $element instanceof Element_Base || ! in_array( $section_id, [ 'section_custom_css_pro', '_section_responsive' ], true ) ) {
 			return;
 		}
 		if ( $element->get_controls( 'aea_custom_css' ) || ! $this->can_edit_css() ) {
