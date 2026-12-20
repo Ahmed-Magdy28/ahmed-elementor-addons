@@ -52,6 +52,10 @@ final class Plugin {
 		require_once AEA_PLUGIN_DIR . 'includes/class-custom-css.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-sticky-display.php';
 
+		if ( class_exists( 'WooCommerce' ) ) {
+			require_once AEA_PLUGIN_DIR . 'includes/class-woo-helper.php';
+		}
+
 		$registry = new Widget_Registry();
 		( new Ajax_Handlers() )->register();
 		( new Custom_CSS() )->register();
@@ -100,6 +104,10 @@ final class Plugin {
 		foreach ( $assets as $handle => [ $css, $js ] ) {
 			wp_register_style( $handle, AEA_PLUGIN_URL . $css, [], AEA_VERSION );
 			wp_register_script( $handle, AEA_PLUGIN_URL . $js, [], AEA_VERSION, true );
+		}
+
+		if ( class_exists( 'WooCommerce' ) ) {
+			wp_register_style( 'aea-woocommerce', AEA_PLUGIN_URL . 'assets/css/aea-woocommerce.css', [], AEA_VERSION );
 		}
 
 		wp_localize_script(

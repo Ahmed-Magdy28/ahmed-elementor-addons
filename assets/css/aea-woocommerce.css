@@ -1,0 +1,73 @@
+/* WooCommerce Shared Utilities */
+.aea-woo-empty {
+	padding: 12px 16px;
+	border: 1px dashed #d1d5db;
+	border-radius: 8px;
+	color: #6b7280;
+	font-size: 13px;
+	text-align: center;
+}
+
+.aea-woo-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 20px;
+}
+
+.aea-woo-card {
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	padding: 16px;
+	text-align: center;
+}
+
+.aea-woo-card img {
+	width: 100%;
+	height: auto;
+	border-radius: 8px;
+	margin-bottom: 10px;
+}
+
+.aea-woo-card h4 { margin: 0 0 6px; font-size: 16px; }
+.aea-woo-card h4 a { color: inherit; text-decoration: none; }
+.aea-woo-price, .aea-woo-single-price { font-weight: 700; color: #111827; }
+.aea-woo-single-price { font-size: 24px; }
+
+/* Single Product Images */
+.aea-woo-main-img img { width: 100%; height: auto; border-radius: 12px; display: block; }
+.aea-woo-thumbs {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+	margin-top: 10px;
+}
+.aea-woo-thumbs img { width: 100%; height: auto; border-radius: 6px; display: block; }
+
+/* Rating, Stock & Meta */
+.aea-woo-rating { display: inline-flex; align-items: center; gap: 6px; }
+.aea-woo-stars { color: #f59e0b; }
+.aea-woo-review-count { font-size: 13px; color: #6b7280; }
+
+.aea-woo-stock {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+}
+.aea-woo-stock.is-in-stock { background: #ecfdf5; color: #065f46; }
+.aea-woo-stock.is-out-of-stock { background: #fef2f2; color: #991b1b; }
+
+.aea-woo-meta { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; color: #4b5563; }
+.aea-woo-tab-sec { margin-bottom: 20px; }
+.aea-woo-tab-sec h3 { margin: 0 0 8px; }
+
+/* Summary */
+.aea-woo-summary {
+	padding: 20px 24px;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+}
+.aea-woo-summary ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }

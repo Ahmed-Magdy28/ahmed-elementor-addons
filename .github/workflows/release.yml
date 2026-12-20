@@ -27,6 +27,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Run QA test suite
+        run: python test.py
+
       - name: Extract plugin version, commit notes & build ZIP
         id: build
         run: |

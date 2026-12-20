@@ -1,51 +1,44 @@
 # Ahmed Elementor Addons
 
-A lightweight, modular, and security-hardened WordPress plugin providing **61 custom Elementor widgets** (**55 Core** + **6 Conditional WooCommerce**), **Custom CSS (`selector`)**, **Sticky & Display Conditions**, and a **GitHub Releases Auto-Updater**.
+A lightweight, modular, and security-hardened WordPress plugin providing **82 custom Elementor widgets** (**55 Core** + **27 Conditional WooCommerce**), **Custom CSS (`selector`)**, **Sticky & Display Conditions**, a **GitHub Releases Auto-Updater**, and a **local QA suite (`test.py`)**.
 
 ## Key Features
 
-- **GitHub Auto-Updater:** Checks `releases/latest` every 12 hours via WordPress transient caching (`aea_github_update_cache`) and delivers one-click updates right inside **WordPress Admin → Plugins** with release notes in "View version details".
-- **Organized Elementor Panel Categories:** Cleanly grouped into 5 tabs: **AEA General**, **AEA Theme & Layout**, **AEA Marketing & Conversion**, **AEA Media & Interactive**, and **AEA WooCommerce** (auto-shown only when WooCommerce is active).
-- **Custom CSS for Elementor Free:** Available under **Advanced → Custom CSS (AEA)** on every Widget, Section, Column, Container, and Page Settings — supports the `selector` keyword.
-- **Sticky & Display Conditions:** Available under **Advanced → Sticky & Display (AEA)** for pure CSS `position: sticky` and lightweight visibility rules (login status & UTC date range).
-- **Modular & Fast:** Every PHP file is PHPDoc-documented and strictly **under 150 lines**. Assets are split into 6 on-demand bundles (`aea-nav-menu`, `aea-widgets`, `aea-interactive`, `aea-extra`, `aea-pro`, `aea-suite`) with zero heavy external JS libraries.
-- **Security Hardened:** `declare(strict_types=1);`, `ABSPATH` guards, capability checks (`unfiltered_html` / `manage_options` for Custom CSS), nonces, honeypot anti-spam, header-injection stripping, open-relay prevention, sanitization, and output escaping.
+- **GitHub Auto-Updater:** Checks `releases/latest` every 12 hours via transient cache (`aea_github_update_cache`) for one-click updates in **WordPress Admin → Plugins**.
+- **Organized Elementor Panel Tabs:** `AEA General`, `AEA Theme & Layout`, `AEA Marketing & Conversion`, `AEA Media & Interactive`, and `AEA WooCommerce` (loaded only when WooCommerce is active).
+- **Custom CSS for Elementor Free:** **Advanced → Custom CSS (AEA)** on Widgets, Sections, Columns, Containers & Page Settings — supports `selector`.
+- **Sticky & Display Conditions:** **Advanced → Sticky & Display (AEA)** for CSS `position: sticky` and login-status / UTC date-range visibility rules.
+- **Modular & Fast:** Every PHP file is PHPDoc-documented and strictly **under 150 lines**. Assets load strictly on-demand via `wp_register_*` with zero heavy external JS libraries.
+- **Security Hardened:** `declare(strict_types=1);`, `ABSPATH` guards, capability checks, nonces, honeypot anti-spam, header-injection stripping, sanitization, and escaping.
 
-## Categorized Widget List (61)
+## Running Local Tests (`python test.py`)
 
-### AEA General (13)
-Accordion · Tabs · Icon Box · Counter · Progress Bar · Divider · Alert Box · Blockquote · Code Highlight · Dual Color Heading · Timeline · Info List · Copy Box
+Before pushing changes, run the pre-push QA suite:
 
-### AEA Theme & Layout (14)
-Nav Menu · Breadcrumbs · AJAX Live Search · Post Grid · Template Embed · Off-Canvas · Table of Contents (TOC) · Progress Tracker · Back to Top · Post Meta & Reading Time · Author Box · Post Navigation · Sitemap · Reading Mode Switch
-
-### AEA Marketing & Conversion (19)
-Pricing Table · Price List (Menu) · CTA Banner · Flip Box · Countdown Timer · Testimonials Grid · Team Member Card · Share Buttons · Social Icons · Contact Form · Login Form · PayPal Button · Stripe Button · Popup / Modal · Reviews · Testimonial Carousel · Content Toggle (Monthly/Yearly) · Logo Marquee · WhatsApp Floating Button
-
-### AEA Media & Interactive (9)
-Hero Slides · Image Gallery / Lightbox · Before / After Comparison · Video Playlist · Hotspot · Lottie (lazy-loaded) · Animated Headline · Facebook Embed (Button / Comments / Embed / Page — lazy SDK) · Media Carousel
-
-### AEA WooCommerce (6 — Conditional)
-Registered automatically only when `class_exists( 'WooCommerce' )` is true:
-Woo Product Grid · Woo Product Categories · Woo Mini Cart · Woo Add to Cart Button · Woo Price & Rating Card · Woo Sale / Featured Products
-
-## Custom CSS Usage
-
-In Elementor, edit any element → **Advanced → Custom CSS (AEA)**:
-
-```css
-selector {
-	border: 1px solid #e5e7eb;
-	border-radius: 12px;
-}
+```bash
+python test.py
 ```
 
-## Installation & Auto-Updates
+It validates:
+- PHP syntax (`php -l` if PHP CLI is available)
+- `< 150` lines limit across every `.php` file
+- `ABSPATH` guards and absence of risky functions (`eval`, `exec`, `shell_exec`, `unserialize`, `extract`)
+- Widget file and CSS/JS asset registration integrity
+- `Version:` header matching `AEA_VERSION`
+- Clean `build.py` ZIP packaging under `ahmed-elementor-addons/` with dev files excluded
+
+GitHub Actions automatically runs `python test.py` before publishing any Release.
+
+## Widget Categories (82 Total)
+
+- **AEA General (13):** Accordion · Tabs · Icon Box · Counter · Progress Bar · Divider · Alert · Blockquote · Code Highlight · Dual Color Heading · Timeline · Info List · Copy Box
+- **AEA Theme & Layout (14):** Nav Menu · Breadcrumbs · AJAX Live Search · Post Grid · Template Embed · Off-Canvas · Table of Contents · Progress Tracker · Back to Top · Post Meta & Reading Time · Author Box · Post Navigation · Sitemap · Reading Mode Switch
+- **AEA Marketing & Conversion (19):** Pricing Table · Price List · CTA Banner · Flip Box · Countdown · Testimonials · Team Member · Share Buttons · Social Icons · Contact Form · Login Form · PayPal Button · Stripe Button · Popup / Modal · Reviews · Testimonial Carousel · Content Toggle · Logo Marquee · WhatsApp Floating Button
+- **AEA Media & Interactive (9):** Hero Slides · Image Gallery / Lightbox · Before / After · Video Playlist · Hotspot · Lottie · Animated Headline · Facebook Embed (lazy SDK) · Media Carousel
+- **AEA WooCommerce (27 — Conditional):** Menu Cart · Product Grid · Product Categories · Sale/Featured Products · Price & Rating Card · Custom Add to Cart · Archive Products · Archive Description · Woo Breadcrumbs · Woo Pages · Product Title · Product Images · Product Price · Single Add to Cart · Product Rating · Product Stock · Product Meta · Short Description · Product Data Tabs · Additional Info · Related Products · Upsells · Checkout · Cart · My Account · Purchase Summary · Woo Notices
+
+## Installation
 
 1. Download `ahmed-elementor-addons.zip` from the **Releases** page.
 2. Upload & activate in **WordPress Admin → Plugins → Add New → Upload Plugin** (requires WordPress 6.0+, PHP 7.4+, Elementor 3.10+).
-3. Future releases published on GitHub appear automatically inside **WordPress Admin → Plugins** for one-click updates.
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for completed milestones and queued future builders.
+3. Future releases update automatically inside WordPress Plugins.
