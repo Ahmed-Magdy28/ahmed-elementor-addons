@@ -45,6 +45,20 @@ final class Widget_Registry {
 			'class-widget-social-icons.php'      => '\AEA\Widgets\Social_Icons',
 			'class-widget-alert.php'             => '\AEA\Widgets\Alert',
 			'class-widget-back-to-top.php'       => '\AEA\Widgets\Back_To_Top',
+			'class-widget-blockquote.php'        => '\AEA\Widgets\Blockquote',
+			'class-widget-progress-tracker.php'  => '\AEA\Widgets\Progress_Tracker',
+			'class-widget-toc.php'               => '\AEA\Widgets\TOC',
+			'class-widget-off-canvas.php'        => '\AEA\Widgets\Off_Canvas',
+			'class-widget-share-buttons.php'     => '\AEA\Widgets\Share_Buttons',
+			'class-widget-login.php'             => '\AEA\Widgets\Login',
+			'class-widget-hotspot.php'           => '\AEA\Widgets\Hotspot',
+			'class-widget-video-playlist.php'    => '\AEA\Widgets\Video_Playlist',
+			'class-widget-template-embed.php'    => '\AEA\Widgets\Template_Embed',
+			'class-widget-code-highlight.php'    => '\AEA\Widgets\Code_Highlight',
+			'class-widget-paypal-button.php'     => '\AEA\Widgets\PayPal_Button',
+			'class-widget-stripe-button.php'     => '\AEA\Widgets\Stripe_Button',
+			'class-widget-lottie.php'            => '\AEA\Widgets\Lottie',
+			'class-widget-facebook-embed.php'    => '\AEA\Widgets\Facebook_Embed',
 		];
 
 		$this->load_map( $widgets_manager, 'widgets/', $core_widgets );

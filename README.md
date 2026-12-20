@@ -1,70 +1,54 @@
 # Ahmed Elementor Addons
 
-A lightweight, modular, and security-hardened WordPress plugin providing **32 custom Elementor widgets** (**26 Core** + **6 Conditional WooCommerce**) as clean alternatives to common paid components.
+A lightweight, modular, and security-hardened WordPress plugin providing **46 custom Elementor widgets** (**40 Core** + **6 Conditional WooCommerce**) plus a **Custom CSS** module for Elementor Free.
 
 ## Key Features
 
-- **Modular OOP Architecture:** Every PHP file is cleanly structured, PHPDoc-documented, and kept under 150 lines.
-- **Performance First:** Assets are split into 4 on-demand bundles (`aea-nav-menu`, `aea-widgets`, `aea-interactive`, `aea-extra`) and loaded only when a widget using them is rendered. Zero heavy external JS libraries.
-- **Automatic WooCommerce Detection:** Widgets in `widgets/woocommerce/` and the **Ahmed Addons — Woo** category register automatically only when `class_exists( 'WooCommerce' )` is true — never causing errors on sites without WooCommerce.
+- **Custom CSS for Elementor Free:** Add scoped CSS to any **Widget, Section, Column, Container, or Page** under **Advanced → Custom CSS (AEA)** with full `selector` keyword support.
+- **Modular OOP Architecture:** Every PHP file is PHPDoc-documented and strictly **under 150 lines**.
+- **Performance First:** Assets are split into 5 on-demand bundles (`aea-nav-menu`, `aea-widgets`, `aea-interactive`, `aea-extra`, `aea-pro`) loaded only where widgets render. External players (Lottie, Facebook SDK) load lazily via `IntersectionObserver`.
+- **Automatic WooCommerce Detection:** Widgets under `widgets/woocommerce/` and **Ahmed Addons — Woo** register only when `class_exists( 'WooCommerce' )` is true.
 - **Security Hardened:**
-  - `declare(strict_types=1);`, `ABSPATH` guards, and isolated `AEA` namespaces.
+  - `declare(strict_types=1);`, `ABSPATH` guards, isolated `AEA` namespaces.
   - Consistent sanitization & escaping (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`).
-  - Nonce verification, honeypot anti-spam, header-injection protection, and open-relay prevention on the Contact Form (`aea_contact_form_recipient` filter).
-  - Nonce verification, post-type allowlist, and strict result limits (1–10) on AJAX Live Search.
-  - Safe external links (`rel="noopener noreferrer"`).
-- **RTL/LTR & Accessibility Ready:** Logical CSS properties (`inset-inline-*`, `text-align: start`), `prefers-reduced-motion` support, keyboard navigation, and ARIA attributes.
-- **Automated GitHub Releases:** Pushing to `master` (or `main` / `v*` tags) automatically builds a WordPress-ready `.zip` via `build.py` and creates/updates a GitHub Release with the latest commit message in the release notes.
+  - Custom CSS restricted to `unfiltered_html` / `manage_options` with dangerous sequences stripped (`</style>`, `expression(`, `javascript:`, `vbscript:`).
+  - Nonce verification, honeypot anti-spam, header-injection stripping, and open-relay prevention on Contact Form.
+  - Nonce verification, post-type allowlist, and strict `1–10` limits on AJAX Live Search.
+- **RTL/LTR & Accessibility Ready:** Logical CSS properties (`inset-inline-*`, `text-align: start`), `prefers-reduced-motion`, keyboard navigation, and ARIA attributes.
+- **Automated GitHub Releases:** Pushing to `master` (or `main` / `v*` tags) runs `build.py` and creates/updates a GitHub Release with the latest commit message in the release notes.
 
-## Core Widgets (26)
+## Using Custom CSS (with `selector`)
 
-1. **Nav Menu** — Responsive menu with mobile toggle and RTL/LTR dropdown support.
-2. **Pricing Table** — Plan cards with badge, feature list, price, and CTA button.
-3. **Testimonials Grid** — Client reviews with avatar, role, star rating, and quote.
-4. **Post Grid** — Dynamic posts grid with optimized `WP_Query` and lazy thumbnails.
-5. **Flip Box** — Two-sided hover/focus card.
-6. **CTA Banner** — Call-to-action banner with heading, description, and button.
-7. **Team Member Card** — Photo, name, role, bio, and social links.
-8. **Price List (Menu)** — Restaurant/café list with thumbnail, dotted leader, and price.
-9. **FAQ Accordion** — Accessible native JS accordion.
-10. **Hero Slides / Carousel** — Vanilla JS slider with autoplay, arrows, dots, and keyboard support.
-11. **Before / After Comparison** — Range-based slider with mouse, touch, keyboard, and RTL support.
-12. **Animated Headline** — Pure CSS rotating words or animated underline highlight.
-13. **Countdown Timer** — Live countdown timer with expired message fallback.
-14. **Breadcrumbs** — SEO-friendly Schema.org `BreadcrumbList` navigation.
-15. **Contact Form** — Lightweight `wp_mail` form with nonce, honeypot, and status region.
-16. **Popup / Modal Trigger** — Accessible dialog with backdrop close, `Escape`, and focus restore.
-17. **AJAX Live Search Bar** — Debounced vanilla JS search with `AbortController`.
-18. **Icon Box / Feature Box** — Icon, heading, description, and optional link.
-19. **Progress Bar / Skill Bar** — Accessible ARIA progress bar with custom color.
-20. **Counter** — Scroll-triggered animated number counter (`IntersectionObserver`).
-21. **Image Gallery / Lightbox** — Responsive gallery with lightweight native modal.
-22. **Tabs** — Accessible ARIA tabs with keyboard arrow navigation.
-23. **Divider** — Horizontal divider with optional centered text or icon.
-24. **Social Icons** — Accessible social links with safe external attributes.
-25. **Alert / Notice Box** — Info/Success/Warning/Danger dismissible notice.
-26. **Back to Top & Scroll Progress** — Smooth floating button with optional reading-progress bar.
+Open any **Widget, Section, Column, or Container** in Elementor → **Advanced → Custom CSS (AEA)** and write CSS using the `selector` keyword:
+
+```css
+selector {
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+}
+
+selector .aea-post-title {
+	color: #2563eb;
+}
+```
+
+Page-level CSS is also available in **Elementor Page Settings → Advanced → Custom CSS (AEA)**. Only users with `unfiltered_html` or `manage_options` can edit/save custom CSS.
+
+## Core Widgets (40)
+
+### Layout, Query & Core
+- **Nav Menu** · **Pricing Table** · **Testimonials Grid** · **Post Grid** · **Flip Box** · **CTA Banner** · **Team Member Card** · **Price List (Menu)** · **FAQ Accordion** · **Breadcrumbs** · **Template Embed**
+
+### Interactive & Forms
+- **Hero Slides / Carousel** · **Before / After Comparison** · **Animated Headline** · **Countdown Timer** · **Contact Form** · **Popup / Modal** · **AJAX Live Search** · **Off-Canvas Panel** · **Login Form** · **Hotspot**
+
+### Content, Media & Utility
+- **Icon Box** · **Progress Bar** · **Counter** · **Image Gallery / Lightbox** · **Tabs** · **Divider** · **Social Icons** · **Alert Box** · **Back to Top** · **Blockquote** · **Progress Tracker** · **Table of Contents (TOC)** · **Share Buttons** · **Video Playlist** · **Code Highlight** · **PayPal Button** · **Stripe Button** · **Lottie** (lazy-loaded) · **Facebook Embed** (Button / Comments / Embed / Page — lazy SDK)
 
 ## WooCommerce Widgets (6 — Conditional)
 
 Automatically enabled under **Ahmed Addons — Woo** when WooCommerce is active:
-
-1. **Woo Product Grid** — Category filter, sorting, and optimized `WP_Query`.
-2. **Woo Product Categories** — Thumbnail category grid with optional product counts.
-3. **Woo Mini Cart** — Cart link with live item count badge and optional subtotal.
-4. **Woo Add to Cart Button** — Custom button targeting any WooCommerce product ID.
-5. **Woo Price & Rating Card** — Focused product price, star rating, and link card.
-6. **Woo Sale / Featured Products** — Dynamic grid powered by `wc_get_products()`.
-
-## Customizing Contact Form Recipient
-
-By default, submissions are sent to the WordPress admin email to prevent open-relay abuse. Override it via filter:
-
-```php
-add_filter( 'aea_contact_form_recipient', static function (): string {
-	return 'hello@example.com';
-} );
-```
+- **Woo Product Grid** · **Woo Product Categories** · **Woo Mini Cart** · **Woo Add to Cart Button** · **Woo Price & Rating Card** · **Woo Sale / Featured Products**
 
 ## Installation
 
@@ -72,13 +56,6 @@ add_filter( 'aea_contact_form_recipient', static function (): string {
 2. Go to **WordPress Admin → Plugins → Add New → Upload Plugin**.
 3. Upload, install, and activate (requires **Elementor** 3.10+, **WordPress** 6.0+, **PHP** 7.4+).
 
-## Automated Release Workflow
-
-To publish a new version:
-1. Bump `Version:` in `ahmed-elementor-addons.php` and `AEA_VERSION`.
-2. Commit and push to `master` (or create a `v*` tag).
-3. GitHub Actions runs `build.py`, excludes dev files, includes the latest commit message in `release_notes.md`, and publishes/updates the release with `ahmed-elementor-addons.zip`.
-
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for the complete milestone checklist.
+See [ROADMAP.md](ROADMAP.md) for completed items and queued next-sprint builders (Portfolio, Loop Grid, Loop Carousel, Media Carousel, Carousel, Testimonial Carousel, Reviews).

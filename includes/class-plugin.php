@@ -4,6 +4,7 @@ declare( strict_types=1 );
 namespace AEA;
 
 use AEA\Includes\Ajax_Handlers;
+use AEA\Includes\Custom_CSS;
 use AEA\Includes\Widget_Registry;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -42,9 +43,11 @@ final class Plugin {
 		require_once AEA_PLUGIN_DIR . 'includes/class-breadcrumb-builder.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-widget-registry.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-ajax-handlers.php';
+		require_once AEA_PLUGIN_DIR . 'includes/class-custom-css.php';
 
 		$registry = new Widget_Registry();
 		( new Ajax_Handlers() )->register();
+		( new Custom_CSS() )->register();
 
 		add_action( 'elementor/elements/categories_registered', [ $this, 'register_categories' ] );
 		add_action( 'elementor/widgets/register', [ $registry, 'register_all' ] );
@@ -85,6 +88,7 @@ final class Plugin {
 			'aea-widgets'     => [ 'assets/css/aea-widgets.css', 'assets/js/aea-widgets.js' ],
 			'aea-interactive' => [ 'assets/css/aea-interactive.css', 'assets/js/aea-interactive.js' ],
 			'aea-extra'       => [ 'assets/css/aea-extra.css', 'assets/js/aea-extra.js' ],
+			'aea-pro'         => [ 'assets/css/aea-pro.css', 'assets/js/aea-pro.js' ],
 		];
 
 		foreach ( $assets as $handle => [ $css, $js ] ) {
