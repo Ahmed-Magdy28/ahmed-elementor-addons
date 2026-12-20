@@ -18,6 +18,7 @@ Every widget is prefixed with **`AEA`** so it is immediately distinguishable fro
 ## Key Features
 
 - **GitHub Auto-Updater:** Checks `releases/latest` every 12 hours via transient cache (`aea_github_update_cache`) for one-click updates in **WordPress Admin → Plugins**.
+- **AEA Motion Effects (Elementor Pro Equivalent):** Available under **Advanced → AEA Motion Effects** on every Widget, Section, Column, and Container — **Sticky** (`Top` / `Bottom`, offset, Z-index, device toggles), **Scrolling Effects** (Vertical/Horizontal Parallax, Fade, Scale), and **Mouse Effects** (Mouse Track, 3D Tilt). Assets load **only** when an element enables an effect, using pure vanilla JS, `IntersectionObserver`, `requestAnimationFrame`, and `{ passive: true }` listeners (auto-disabled on touch-only devices and `prefers-reduced-motion`).
 - **Custom CSS for Elementor Free:** **Advanced → Custom CSS (AEA)** on Widgets, Sections, Columns, Containers & Page Settings — supports `selector`.
 - **Sticky & Display Conditions:** **Advanced → Sticky & Display (AEA)** for CSS `position: sticky` and login-status / UTC date-range visibility rules.
 - **Modular & Fast:** Every PHP file is PHPDoc-documented and strictly **under 150 lines**. Assets load strictly on-demand via `wp_register_*` with zero heavy external JS libraries.

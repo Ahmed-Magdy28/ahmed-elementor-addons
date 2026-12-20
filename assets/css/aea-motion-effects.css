@@ -1,0 +1,42 @@
+/* Sticky Elements (CSS Custom Properties) */
+.aea-sticky {
+	position: sticky;
+	z-index: var(--aea-sticky-z, 20);
+}
+
+.aea-sticky-top {
+	top: var(--aea-sticky-offset, 0px);
+}
+
+.aea-sticky-bottom {
+	bottom: var(--aea-sticky-offset, 0px);
+}
+
+/* Device-specific Sticky Overrides */
+@media (min-width: 1025px) {
+	.aea-sticky-off-desktop { position: static; }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	.aea-sticky-off-tablet { position: static; }
+}
+
+@media (max-width: 767px) {
+	.aea-sticky-off-mobile { position: static; }
+}
+
+/* GPU-accelerated hint scoped strictly to active motion elements */
+[data-aea-motion] {
+	will-change: transform, opacity;
+	transform-style: preserve-3d;
+}
+
+/* Accessibility: honor user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+	[data-aea-motion] {
+		will-change: auto;
+		transform: none !important;
+		opacity: 1 !important;
+		transition: none !important;
+	}
+}

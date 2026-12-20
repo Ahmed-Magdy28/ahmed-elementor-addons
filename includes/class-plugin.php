@@ -5,6 +5,7 @@ namespace AEA;
 
 use AEA\Includes\Ajax_Handlers;
 use AEA\Includes\Custom_CSS;
+use AEA\Includes\Motion_Effects;
 use AEA\Includes\Sticky_Display;
 use AEA\Includes\Widget_Registry;
 
@@ -51,6 +52,8 @@ final class Plugin {
 		require_once AEA_PLUGIN_DIR . 'includes/class-ajax-handlers.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-custom-css.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-sticky-display.php';
+		require_once AEA_PLUGIN_DIR . 'includes/class-motion-controls.php';
+		require_once AEA_PLUGIN_DIR . 'includes/class-motion-effects.php';
 
 		if ( class_exists( 'WooCommerce' ) ) {
 			require_once AEA_PLUGIN_DIR . 'includes/class-woo-helper.php';
@@ -60,6 +63,7 @@ final class Plugin {
 		( new Ajax_Handlers() )->register();
 		( new Custom_CSS() )->register();
 		( new Sticky_Display() )->register();
+		( new Motion_Effects() )->register();
 
 		add_action( 'elementor/widgets/register', [ $registry, 'register_all' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'register_assets' ] );
