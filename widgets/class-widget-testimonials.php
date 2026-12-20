@@ -16,7 +16,7 @@ final class Testimonials extends Widget_Base {
 	public function get_name(): string { return 'aea_testimonials'; }
 	public function get_title(): string { return esc_html__( 'AEA Testimonials', 'aea' ); }
 	public function get_icon(): string { return 'eicon-testimonial'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-marketing' ]; }
 	public function get_style_depends(): array { return [ 'aea-widgets' ]; }
 
 	protected function register_controls(): void {

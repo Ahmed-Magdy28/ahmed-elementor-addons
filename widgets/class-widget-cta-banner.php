@@ -15,7 +15,7 @@ final class CTA_Banner extends Widget_Base {
 	public function get_name(): string { return 'aea_cta_banner'; }
 	public function get_title(): string { return esc_html__( 'AEA CTA Banner', 'aea' ); }
 	public function get_icon(): string { return 'eicon-call-to-action'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-marketing' ]; }
 	public function get_style_depends(): array { return [ 'aea-widgets' ]; }
 
 	protected function register_controls(): void {

@@ -19,7 +19,7 @@ final class Breadcrumbs extends Widget_Base {
 	public function get_name(): string { return 'aea_breadcrumbs'; }
 	public function get_title(): string { return esc_html__( 'AEA Breadcrumbs', 'aea' ); }
 	public function get_icon(): string { return 'eicon-product-breadcrumbs'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-theme' ]; }
 	public function get_style_depends(): array { return [ 'aea-interactive' ]; }
 
 	/**

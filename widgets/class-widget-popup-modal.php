@@ -15,7 +15,7 @@ final class Popup_Modal extends Widget_Base {
 	public function get_name(): string { return 'aea_popup_modal'; }
 	public function get_title(): string { return esc_html__( 'AEA Popup Modal', 'aea' ); }
 	public function get_icon(): string { return 'eicon-lightbox'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-marketing' ]; }
 	public function get_style_depends(): array { return [ 'aea-interactive' ]; }
 	public function get_script_depends(): array { return [ 'aea-interactive' ]; }
 

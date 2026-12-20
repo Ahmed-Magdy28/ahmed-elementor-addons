@@ -19,7 +19,7 @@ final class Hotspot extends Widget_Base {
 	public function get_name(): string { return 'aea_hotspot'; }
 	public function get_title(): string { return esc_html__( 'AEA Hotspot', 'aea' ); }
 	public function get_icon(): string { return 'eicon-image-hotspot'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-media' ]; }
 	public function get_style_depends(): array { return [ 'aea-pro' ]; }
 
 	/**

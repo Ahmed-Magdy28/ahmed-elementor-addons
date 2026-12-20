@@ -23,7 +23,7 @@ final class Social_Icons extends Widget_Base {
 	public function get_name(): string { return 'aea_social_icons'; }
 	public function get_title(): string { return esc_html__( 'AEA Social Icons', 'aea' ); }
 	public function get_icon(): string { return 'eicon-social-icons'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-marketing' ]; }
 	public function get_style_depends(): array { return [ 'aea-extra' ]; }
 
 	/**

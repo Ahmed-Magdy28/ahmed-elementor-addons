@@ -5,6 +5,7 @@ namespace AEA;
 
 use AEA\Includes\Ajax_Handlers;
 use AEA\Includes\Custom_CSS;
+use AEA\Includes\Sticky_Display;
 use AEA\Includes\Widget_Registry;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Main plugin bootstrap singleton. Coordinates Elementor hooks, assets, and AJAX handlers.
+ * Main plugin bootstrap singleton. Coordinates Elementor hooks, assets, updater, and AJAX.
  */
 final class Plugin {
 
@@ -31,9 +32,14 @@ final class Plugin {
 	private function __construct() {}
 
 	/**
-	 * Initialize plugin hooks once Elementor is loaded.
+	 * Initialize updater (admin/cron) and Elementor integration hooks.
 	 */
 	public function init(): void {
+		if ( is_admin() || wp_doing_cron() ) {
+			require_once AEA_PLUGIN_DIR . 'includes/class-updater.php';
+			( new Updater() )->register();
+		}
+
 		if ( ! did_action( 'elementor/loaded' ) ) {
 			add_action( 'admin_notices', [ $this, 'notice_missing_elementor' ] );
 			return;
@@ -44,10 +50,12 @@ final class Plugin {
 		require_once AEA_PLUGIN_DIR . 'includes/class-widget-registry.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-ajax-handlers.php';
 		require_once AEA_PLUGIN_DIR . 'includes/class-custom-css.php';
+		require_once AEA_PLUGIN_DIR . 'includes/class-sticky-display.php';
 
 		$registry = new Widget_Registry();
 		( new Ajax_Handlers() )->register();
 		( new Custom_CSS() )->register();
+		( new Sticky_Display() )->register();
 
 		add_action( 'elementor/elements/categories_registered', [ $this, 'register_categories' ] );
 		add_action( 'elementor/widgets/register', [ $registry, 'register_all' ] );
@@ -55,32 +63,29 @@ final class Plugin {
 	}
 
 	/**
-	 * Register custom Elementor widget categories (adds Woo category only when WooCommerce is active).
+	 * Register organized Elementor widget panel categories (Woo added conditionally).
 	 *
 	 * @param \Elementor\Elements_Manager $elements_manager Elementor elements manager.
 	 */
 	public function register_categories( \Elementor\Elements_Manager $elements_manager ): void {
-		$elements_manager->add_category(
-			'ahmed-addons',
-			[
-				'title' => esc_html__( 'Ahmed Addons', 'aea' ),
-				'icon'  => 'eicon-plug',
-			]
-		);
+		$categories = [
+			'aea-general'   => [ esc_html__( 'AEA General', 'aea' ), 'eicon-apps' ],
+			'aea-theme'     => [ esc_html__( 'AEA Theme & Layout', 'aea' ), 'eicon-site-identity' ],
+			'aea-marketing' => [ esc_html__( 'AEA Marketing & Conversion', 'aea' ), 'eicon-price-table' ],
+			'aea-media'     => [ esc_html__( 'AEA Media & Interactive', 'aea' ), 'eicon-slides' ],
+		];
 
 		if ( class_exists( 'WooCommerce' ) ) {
-			$elements_manager->add_category(
-				'ahmed-addons-woo',
-				[
-					'title' => esc_html__( 'Ahmed Addons — Woo', 'aea' ),
-					'icon'  => 'eicon-woocommerce',
-				]
-			);
+			$categories['aea-woocommerce'] = [ esc_html__( 'AEA WooCommerce', 'aea' ), 'eicon-woocommerce' ];
+		}
+
+		foreach ( $categories as $slug => [ $title, $icon ] ) {
+			$elements_manager->add_category( $slug, [ 'title' => $title, 'icon' => $icon ] );
 		}
 	}
 
 	/**
-	 * Register CSS/JS assets on-demand (loaded only by widgets declaring them).
+	 * Register split CSS/JS bundles on-demand (loaded only when widgets render).
 	 */
 	public function register_assets(): void {
 		$assets = [
@@ -89,6 +94,7 @@ final class Plugin {
 			'aea-interactive' => [ 'assets/css/aea-interactive.css', 'assets/js/aea-interactive.js' ],
 			'aea-extra'       => [ 'assets/css/aea-extra.css', 'assets/js/aea-extra.js' ],
 			'aea-pro'         => [ 'assets/css/aea-pro.css', 'assets/js/aea-pro.js' ],
+			'aea-suite'       => [ 'assets/css/aea-suite.css', 'assets/js/aea-suite.js' ],
 		];
 
 		foreach ( $assets as $handle => [ $css, $js ] ) {

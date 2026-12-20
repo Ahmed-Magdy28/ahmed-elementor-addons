@@ -18,7 +18,7 @@ final class WC_Product_Grid extends Widget_Base {
 	public function get_name(): string { return 'aea_wc_product_grid'; }
 	public function get_title(): string { return esc_html__( 'AEA Woo Product Grid', 'aea' ); }
 	public function get_icon(): string { return 'eicon-products'; }
-	public function get_categories(): array { return [ 'ahmed-addons-woo' ]; }
+	public function get_categories(): array { return [ 'aea-woocommerce' ]; }
 	public function get_style_depends(): array { return [ 'aea-interactive' ]; }
 
 	/**

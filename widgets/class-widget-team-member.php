@@ -15,7 +15,7 @@ final class Team_Member extends Widget_Base {
 	public function get_name(): string { return 'aea_team_member'; }
 	public function get_title(): string { return esc_html__( 'AEA Team Member', 'aea' ); }
 	public function get_icon(): string { return 'eicon-person'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-marketing' ]; }
 	public function get_style_depends(): array { return [ 'aea-widgets' ]; }
 
 	protected function register_controls(): void {

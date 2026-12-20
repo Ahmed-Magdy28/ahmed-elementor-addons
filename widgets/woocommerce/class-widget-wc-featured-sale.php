@@ -18,7 +18,7 @@ final class WC_Featured_Sale extends Widget_Base {
 	public function get_name(): string { return 'aea_wc_featured_sale'; }
 	public function get_title(): string { return esc_html__( 'AEA Woo Sale / Featured', 'aea' ); }
 	public function get_icon(): string { return 'eicon-products-archive'; }
-	public function get_categories(): array { return [ 'ahmed-addons-woo' ]; }
+	public function get_categories(): array { return [ 'aea-woocommerce' ]; }
 	public function get_style_depends(): array { return [ 'aea-interactive' ]; }
 
 	/**

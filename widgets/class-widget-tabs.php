@@ -19,7 +19,7 @@ final class Tabs extends Widget_Base {
 	public function get_name(): string { return 'aea_tabs'; }
 	public function get_title(): string { return esc_html__( 'AEA Tabs', 'aea' ); }
 	public function get_icon(): string { return 'eicon-tabs'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-general' ]; }
 	public function get_style_depends(): array { return [ 'aea-extra' ]; }
 	public function get_script_depends(): array { return [ 'aea-extra' ]; }
 

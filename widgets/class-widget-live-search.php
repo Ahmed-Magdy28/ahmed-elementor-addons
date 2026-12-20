@@ -15,7 +15,7 @@ final class Live_Search extends Widget_Base {
 	public function get_name(): string { return 'aea_live_search'; }
 	public function get_title(): string { return esc_html__( 'AEA AJAX Live Search', 'aea' ); }
 	public function get_icon(): string { return 'eicon-search'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-theme' ]; }
 	public function get_style_depends(): array { return [ 'aea-interactive' ]; }
 	public function get_script_depends(): array { return [ 'aea-interactive' ]; }
 

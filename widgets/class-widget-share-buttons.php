@@ -18,7 +18,7 @@ final class Share_Buttons extends Widget_Base {
 	public function get_name(): string { return 'aea_share_buttons'; }
 	public function get_title(): string { return esc_html__( 'AEA Share Buttons', 'aea' ); }
 	public function get_icon(): string { return 'eicon-share'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-marketing' ]; }
 	public function get_style_depends(): array { return [ 'aea-pro' ]; }
 	public function get_script_depends(): array { return [ 'aea-pro' ]; }
 

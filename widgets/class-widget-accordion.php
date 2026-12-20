@@ -16,7 +16,7 @@ final class Accordion extends Widget_Base {
 	public function get_name(): string { return 'aea_accordion'; }
 	public function get_title(): string { return esc_html__( 'AEA FAQ Accordion', 'aea' ); }
 	public function get_icon(): string { return 'eicon-accordion'; }
-	public function get_categories(): array { return [ 'ahmed-addons' ]; }
+	public function get_categories(): array { return [ 'aea-general' ]; }
 	public function get_style_depends(): array { return [ 'aea-widgets' ]; }
 	public function get_script_depends(): array { return [ 'aea-widgets' ]; }
 
